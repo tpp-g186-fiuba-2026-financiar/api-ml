@@ -1,6 +1,6 @@
 # Calidad de los modelos: backtest vs paper trading
 
-Generado el 2026-11-07. Periodo de paper trading analizado: 2026-07-22 a 2026-11-02 (14764 predicciones ya comprobadas, 3886 pendientes). Backtest del 2026-09-03T03:19:34Z.
+Generado el 2026-12-01. Periodo de paper trading analizado: 2026-07-22 a 2026-11-06 (17745 predicciones ya comprobadas, 1626 pendientes). Backtest del 2026-09-03T03:19:34Z.
 
 Lectura rapida: la **accuracy direccional** es el % de veces que el modelo acerto si el precio subia o bajaba (50% = azar). El backtest puede estar inflado porque los modelos ya vieron parte de esa historia al entrenar; el paper trading solo cuenta predicciones hechas antes de conocer el resultado, asi que es la medida real. Con menos de 30 predicciones no se saca ninguna conclusion.
 
@@ -8,25 +8,25 @@ Lectura rapida: la **accuracy direccional** es el % de veces que el modelo acert
 
 | Modelo (paper) | N paper | Acc. backtest | Acc. paper | Brecha | IC 95% paper | Paper vs azar | Ranking backtest → paper |
 | --- | ---: | ---: | ---: | ---: | --- | --- | --- |
-| lstm | 2686 | 50.9% | 50.1% | +0.9 pp | 48.2% – 52.0% | indistinguible del azar | 2 → 3 |
-| lstm-modal | 622 | 50.9% | 48.2% | +2.7 pp | 44.3% – 52.2% | indistinguible del azar | — |
-| xgboost | 2426 | 75.9% | 52.4% | +23.5 pp ⚠️ | 50.4% – 54.4% | mejor que el azar | 1 → 1 |
-| xgboost-modal | 441 | 75.9% | 48.1% | +27.9 pp ⚠️ | 43.5% – 52.7% | indistinguible del azar | — |
+| lstm | 3032 | 50.9% | 50.8% | +0.2 pp | 49.0% – 52.5% | indistinguible del azar | 2 → 1 |
+| lstm-modal | 642 | 50.9% | 48.4% | +2.5 pp | 44.6% – 52.3% | indistinguible del azar | — |
+| xgboost | 2594 | 75.9% | 49.2% | +26.7 pp ⚠️ | 47.3% – 51.1% | indistinguible del azar | 1 → 3 |
+| xgboost-modal | 562 | 75.9% | 37.7% | +38.2 pp ⚠️ | 33.8% – 41.8% | peor que el azar | — |
 | transformer | 2532 | 50.0% | 50.2% | -0.2 pp | 48.2% – 52.1% | indistinguible del azar | 3 → 2 |
 
 **Alertas:**
 
-- xgboost: el backtest sobreestima la accuracy en 23.5 pp (umbral 10 pp)
-- xgboost-modal: el backtest sobreestima la accuracy en 27.9 pp (umbral 10 pp)
+- xgboost: el backtest sobreestima la accuracy en 26.7 pp (umbral 10 pp)
+- xgboost-modal: el backtest sobreestima la accuracy en 38.2 pp (umbral 10 pp)
 
 Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas:
 
 | Modelo (paper) | N | Acc. backtest | Acc. paper | Hit rate señales paper | Retorno estrategia paper |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| lstm | 109 | 50.9% | 52.3% | 68.8% | 2.4% |
-| lstm-modal | 22 | 50.9% | 59.1% | 55.6% | 1.9% |
-| xgboost | 103 | 75.9% | 44.7% | 38.9% | -4.4% |
-| xgboost-modal | 18 | 75.9% | 50.0% | 60.0% | 0.8% |
+| lstm | 117 | 50.9% | 52.1% | 64.7% | 2.3% |
+| lstm-modal | 23 | 50.9% | 56.5% | 52.6% | 1.7% |
+| xgboost | 107 | 75.9% | 43.0% | 38.9% | -4.3% |
+| xgboost-modal | 22 | 75.9% | 40.9% | 60.0% | 0.7% |
 | transformer | 99 | 50.0% | 56.6% | — | 0.0% |
 
 ## 2. Evolucion semanal en paper trading
@@ -49,8 +49,8 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W41 | 99 | 45.5% | 100.0% | 99.0% | 51.4% |
 | 2026-W42 | 157 | 40.8% | 14.3% | 95.5% | 50.6% |
 | 2026-W43 | 388 | 46.9% | 20.8% | 93.8% | 50.0% |
-| 2026-W44 | 174 | 57.5% | 31.6% | 89.1% | 50.5% |
-| 2026-W45 | 82 | 57.3% | 54.5% | 86.6% | 50.7% |
+| 2026-W44 | 176 | 56.8% | 31.6% | 89.2% | 50.5% |
+| 2026-W45 | 426 | 49.5% | 50.0% | 86.9% | 50.3% |
 
 ### consensus-aggressive
 
@@ -59,9 +59,9 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W40 | 1 (pocos datos) | 100.0% | — | 100.0% | 100.0% |
 | 2026-W41 | 100 | 45.0% | 45.2% | 58.0% | 45.5% |
 | 2026-W42 | 163 | 44.8% | 41.2% | 30.1% | 45.1% |
-| 2026-W43 | 397 | 51.1% | 40.2% | 56.2% | 48.7% |
-| 2026-W44 | 182 | 52.8% | 43.8% | 73.6% | 49.6% |
-| 2026-W45 | 82 | 32.9% | 31.6% | 30.5% | 48.1% |
+| 2026-W43 | 398 | 51.0% | 40.2% | 56.3% | 48.6% |
+| 2026-W44 | 184 | 52.7% | 42.9% | 73.4% | 49.5% |
+| 2026-W45 | 426 | 43.4% | 44.2% | 23.5% | 47.5% |
 
 ### consensus-conservative
 
@@ -70,9 +70,9 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W40 | 1 (pocos datos) | 100.0% | — | 100.0% | 100.0% |
 | 2026-W41 | 100 | 45.0% | — | 100.0% | 45.5% |
 | 2026-W42 | 163 | 44.8% | — | 100.0% | 45.1% |
-| 2026-W43 | 397 | 51.1% | — | 100.0% | 48.7% |
-| 2026-W44 | 182 | 52.8% | — | 100.0% | 49.6% |
-| 2026-W45 | 82 | 32.9% | 100.0% | 97.6% | 48.1% |
+| 2026-W43 | 398 | 51.0% | — | 100.0% | 48.6% |
+| 2026-W44 | 184 | 52.7% | — | 100.0% | 49.5% |
+| 2026-W45 | 426 | 43.4% | 100.0% | 99.5% | 47.5% |
 
 ### consensus-moderate
 
@@ -81,9 +81,18 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W40 | 1 (pocos datos) | 100.0% | — | 100.0% | 100.0% |
 | 2026-W41 | 100 | 45.0% | 25.0% | 92.0% | 45.5% |
 | 2026-W42 | 163 | 44.8% | 39.5% | 73.6% | 45.1% |
-| 2026-W43 | 397 | 51.1% | 30.9% | 82.9% | 48.7% |
-| 2026-W44 | 182 | 52.8% | 60.0% | 97.2% | 49.6% |
-| 2026-W45 | 82 | 32.9% | 36.7% | 63.4% | 48.1% |
+| 2026-W43 | 398 | 51.0% | 30.9% | 82.9% | 48.6% |
+| 2026-W44 | 184 | 52.7% | 50.0% | 96.7% | 49.5% |
+| 2026-W45 | 426 | 43.4% | 44.6% | 58.9% | 47.5% |
+
+### contexto
+
+| Semana | N | Acc. semana | Hit rate señales | % neutral | Acc. acumulada |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2026-W42 | 120 | 2.5% | 6.7% | 62.5% | 2.5% |
+| 2026-W43 | 377 | 0.8% | 2.0% | 73.2% | 1.2% |
+| 2026-W44 | 166 | 0.6% | — | 100.0% | 1.1% |
+| 2026-W45 | 2 (pocos datos) | 50.0% | 100.0% | 50.0% | 1.2% |
 
 ### lstm
 
@@ -103,8 +112,8 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W41 | 99 | 46.5% | 40.0% | 95.0% | 46.7% |
 | 2026-W42 | 157 | 57.3% | 68.4% | 87.9% | 47.5% |
 | 2026-W43 | 388 | 58.5% | 52.0% | 80.7% | 49.3% |
-| 2026-W44 | 174 | 63.8% | 73.1% | 46.6% | 50.2% |
-| 2026-W45 | 82 | 45.1% | 25.9% | 67.1% | 50.1% |
+| 2026-W44 | 176 | 63.6% | 73.4% | 46.6% | 50.2% |
+| 2026-W45 | 426 | 54.0% | 52.1% | 60.3% | 50.8% |
 
 ### lstm-modal
 
@@ -119,14 +128,16 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W41 | 36 | 61.1% | 61.3% | 13.9% | 51.9% |
 | 2026-W42 | 90 | 41.1% | 39.4% | 21.1% | 49.3% |
 | 2026-W43 | 79 | 51.9% | 55.1% | 12.7% | 49.8% |
-| 2026-W44 | 124 | 41.9% | 40.4% | 12.1% | 48.1% |
-| 2026-W45 | 46 | 50.0% | 43.9% | 10.9% | 48.2% |
+| 2026-W44 | 126 | 41.3% | 39.6% | 11.9% | 47.9% |
+| 2026-W45 | 64 | 53.1% | 48.3% | 9.4% | 48.4% |
 
 ### macro
 
 | Semana | N | Acc. semana | Hit rate señales | % neutral | Acc. acumulada |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 2026-W41 | 94 | 23.4% | 75.9% | 69.2% | 23.4% |
+| 2026-W42 | 152 | 30.3% | 90.2% | 66.5% | 27.6% |
+| 2026-W43 | 122 | 26.2% | 91.2% | 72.1% | 27.2% |
 
 ### transformer
 
@@ -174,6 +185,8 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W41 | 99 | 44.4% | 48.3% | 70.7% | 48.2% |
 | 2026-W42 | 157 | 63.7% | 75.9% | 81.5% | 49.4% |
 | 2026-W43 | 388 | 68.3% | 83.7% | 88.9% | 52.4% |
+| 2026-W44 | 166 | 2.4% | 100.0% | 98.2% | 49.2% |
+| 2026-W45 | 2 (pocos datos) | 50.0% | 100.0% | 50.0% | 49.2% |
 
 ### xgboost-modal
 
@@ -187,7 +200,8 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W40 | 41 | 58.5% | 53.6% | 31.7% | 50.4% |
 | 2026-W41 | 36 | 52.8% | 50.0% | 50.0% | 50.7% |
 | 2026-W42 | 90 | 41.1% | 41.4% | 35.6% | 48.4% |
-| 2026-W43 | 67 | 46.3% | 46.7% | 32.8% | 48.1% |
+| 2026-W43 | 78 | 39.7% | 46.7% | 42.3% | 46.9% |
+| 2026-W44 | 110 | 0.0% | — | 100.0% | 37.7% |
 
 ## 3. Que se probo y si mejoro (por version del modelo)
 
@@ -197,25 +211,31 @@ Solo se listan versiones con al menos 30 predicciones comprobadas. "Mejoro"/"emp
 
 | Version | Desde | N | Acc. | IC 95% | vs version anterior |
 | --- | --- | ---: | ---: | --- | --- |
-| arima-1-1-1 | 2026-07-22 | 2687 | 50.7% | 48.8% – 52.6% | primera |
+| arima-1-1-1 | 2026-07-22 | 3033 | 50.3% | 48.6% – 52.1% | primera |
 
 ### consensus-aggressive
 
 | Version | Desde | N | Acc. | IC 95% | vs version anterior |
 | --- | --- | ---: | ---: | --- | --- |
-| consensus-v1 | 2026-10-02 | 925 | 48.1% | 44.9% – 51.3% | primera |
+| consensus-v1 | 2026-10-02 | 1272 | 47.5% | 44.8% – 50.2% | primera |
 
 ### consensus-conservative
 
 | Version | Desde | N | Acc. | IC 95% | vs version anterior |
 | --- | --- | ---: | ---: | --- | --- |
-| consensus-v1 | 2026-10-02 | 925 | 48.1% | 44.9% – 51.3% | primera |
+| consensus-v1 | 2026-10-02 | 1272 | 47.5% | 44.8% – 50.2% | primera |
 
 ### consensus-moderate
 
 | Version | Desde | N | Acc. | IC 95% | vs version anterior |
 | --- | --- | ---: | ---: | --- | --- |
-| consensus-v1 | 2026-10-02 | 925 | 48.1% | 44.9% – 51.3% | primera |
+| consensus-v1 | 2026-10-02 | 1272 | 47.5% | 44.8% – 50.2% | primera |
+
+### contexto
+
+| Version | Desde | N | Acc. | IC 95% | vs version anterior |
+| --- | --- | ---: | ---: | --- | --- |
+| contexto-20261015T040416Z | 2026-10-15 | 663 | 1.1% | 0.5% – 2.2% | primera |
 
 ### lstm
 
@@ -225,7 +245,7 @@ Solo se listan versiones con al menos 30 predicciones comprobadas. "Mejoro"/"emp
 | lstm-20260831T233222Z | 2026-09-01 | 1353 | 49.5% | 46.8% – 52.1% | sin diferencia significativa |
 | lstm-20261020T225237Z | 2026-10-20 | 326 | 58.9% | 53.5% – 64.1% | mejoro |
 | lstm-20261026T233034Z | 2026-10-26 | 174 | 63.8% | 56.4% – 70.6% | sin diferencia significativa |
-| lstm-20261028T234608Z | 2026-11-02 | 82 | 45.1% | 34.8% – 55.9% | empeoro |
+| lstm-20261028T234608Z | 2026-10-29 | 428 | 54.0% | 49.2% – 58.6% | sin diferencia significativa |
 
 ### lstm-modal
 
@@ -235,7 +255,7 @@ Ninguna version alcanza la muestra minima todavia.
 
 | Version | Desde | N | Acc. | IC 95% | vs version anterior |
 | --- | --- | ---: | ---: | --- | --- |
-| macro-20261006T034300Z | 2026-10-07 | 94 | 23.4% | 16.0% – 32.9% | primera |
+| macro-20261006T034300Z | 2026-10-07 | 368 | 27.2% | 22.9% – 31.9% | primera |
 
 ### transformer
 
@@ -259,8 +279,11 @@ Ninguna version alcanza la muestra minima todavia.
 | --- | --- | ---: | ---: | --- | --- |
 | xgb-20260716T233824Z | 2026-07-22 | 747 | 48.1% | 44.5% – 51.6% | primera |
 | xgb-20260829T024049Z | 2026-09-01 | 1679 | 54.4% | 52.0% – 56.8% | mejoro |
+| xgb-20261026T025834Z | 2026-10-26 | 168 | 3.0% | 1.3% – 6.8% | empeoro |
 
 ### xgboost-modal
 
-Ninguna version alcanza la muestra minima todavia.
+| Version | Desde | N | Acc. | IC 95% | vs version anterior |
+| --- | --- | ---: | ---: | --- | --- |
+| 2026-10-26T23:21:48.415502+00:00 | 2026-10-23 | 121 | 0.0% | 0.0% – 3.1% | primera |
 
