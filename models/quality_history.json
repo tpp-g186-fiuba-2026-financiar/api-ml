@@ -583,5 +583,34 @@
       "xgboost-modal": 0.4083,
       "transformer": -0.0016
     }
+  },
+  {
+    "date": "2026-12-04",
+    "period": {
+      "from": "2026-07-22",
+      "to": "2026-11-30"
+    },
+    "n_resolved": 18293,
+    "paper_accuracy": {
+      "arima": 0.5035,
+      "consensus-aggressive": 0.4741,
+      "consensus-conservative": 0.4741,
+      "consensus-moderate": 0.4741,
+      "contexto": 0.0726,
+      "lstm": 0.5076,
+      "lstm-modal": 0.4897,
+      "macro": 0.2717,
+      "transformer": 0.5016,
+      "transformer-v1": 0.491,
+      "xgboost": 0.4736,
+      "xgboost-modal": 0.3504
+    },
+    "gap_accuracy": {
+      "lstm": 0.0017,
+      "lstm-modal": 0.0196,
+      "xgboost": 0.2857,
+      "xgboost-modal": 0.4089,
+      "transformer": -0.0016
+    }
   }
 ]
