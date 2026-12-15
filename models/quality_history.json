@@ -648,25 +648,25 @@
       "from": "2026-07-22",
       "to": "2026-12-04"
     },
-    "n_resolved": 20418,
+    "n_resolved": 20425,
     "paper_accuracy": {
-      "arima": 0.4996,
-      "consensus-aggressive": 0.4851,
-      "consensus-conservative": 0.4851,
-      "consensus-moderate": 0.4851,
-      "contexto": 0.1145,
-      "lstm": 0.5071,
+      "arima": 0.4997,
+      "consensus-aggressive": 0.4848,
+      "consensus-conservative": 0.4848,
+      "consensus-moderate": 0.4848,
+      "contexto": 0.1144,
+      "lstm": 0.5073,
       "lstm-modal": 0.4802,
       "macro": 0.2717,
       "transformer": 0.5016,
       "transformer-v1": 0.491,
-      "xgboost": 0.459,
+      "xgboost": 0.4588,
       "xgboost-modal": 0.3403
     },
     "gap_accuracy": {
-      "lstm": 0.0022,
+      "lstm": 0.002,
       "lstm-modal": 0.0291,
-      "xgboost": 0.3003,
+      "xgboost": 0.3005,
       "xgboost-modal": 0.419,
       "transformer": -0.0016
     }
