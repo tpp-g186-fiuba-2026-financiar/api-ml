@@ -14,6 +14,12 @@ permissions:
 env:
   DATA_COLLECTOR_URL: https://data-colector.onrender.com
 
+# Nunca dos corridas de este mismo workflow a la vez (por ejemplo, el cron y
+# una lanzada a mano): tocarian los mismos archivos. La segunda espera.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   retrain:
     runs-on: ubuntu-latest
@@ -44,5 +50,9 @@ jobs:
             echo "sin cambios en el modelo"
           else
             git commit -m "chore: reentrena el modelo contexto [skip ci]"
+            # Otro workflow pudo subir algo mientras este corria: se trae y se
+            # sube encima. Cada workflow toca archivos distintos, asi que no
+            # deberia haber conflicto; si lo hay, falla sin tocar main.
+            git pull --rebase origin main
             git push
           fi
