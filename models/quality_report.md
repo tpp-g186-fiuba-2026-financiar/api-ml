@@ -1,6 +1,6 @@
 # Calidad de los modelos: backtest vs paper trading
 
-Generado el 2026-12-16. Periodo de paper trading analizado: 2026-07-22 a 2026-12-04 (20442 predicciones ya comprobadas, 2127 pendientes). Backtest del 2026-09-03T03:19:34Z.
+Generado el 2026-12-17. Periodo de paper trading analizado: 2026-07-22 a 2026-12-04 (20444 predicciones ya comprobadas, 2668 pendientes). Backtest del 2026-09-03T03:19:34Z.
 
 Lectura rapida: la **accuracy direccional** es el % de veces que el modelo acerto si el precio subia o bajaba (50% = azar). El backtest puede estar inflado porque los modelos ya vieron parte de esa historia al entrenar; el paper trading solo cuenta predicciones hechas antes de conocer el resultado, asi que es la medida real. Con menos de 30 predicciones no se saca ninguna conclusion.
 
@@ -10,7 +10,7 @@ Lectura rapida: la **accuracy direccional** es el % de veces que el modelo acert
 | --- | ---: | ---: | ---: | ---: | --- | --- | --- |
 | lstm | 3370 | 50.9% | 50.7% | +0.2 pp | 49.0% – 52.4% | indistinguible del azar | 2 → 1 |
 | lstm-modal | 733 | 50.9% | 48.0% | +2.9 pp | 44.4% – 51.6% | indistinguible del azar | — |
-| xgboost | 3011 | 75.9% | 45.9% | +30.1 pp ⚠️ | 44.1% – 47.6% | peor que el azar | 1 → 3 |
+| xgboost | 3012 | 75.9% | 45.9% | +30.1 pp ⚠️ | 44.1% – 47.6% | peor que el azar | 1 → 3 |
 | xgboost-modal | 623 | 75.9% | 34.0% | +41.9 pp ⚠️ | 30.4% – 37.8% | peor que el azar | — |
 | transformer | 2532 | 50.0% | 50.2% | -0.2 pp | 48.2% – 52.1% | indistinguible del azar | 3 → 2 |
 
@@ -99,7 +99,7 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W42 | 120 | 2.5% | 6.7% | 62.5% | 2.5% |
 | 2026-W43 | 380 | 0.8% | 2.0% | 73.4% | 1.2% |
 | 2026-W44 | 170 | 0.6% | — | 100.0% | 1.0% |
-| 2026-W45 | 415 | 28.4% | 50.9% | 44.6% | 11.5% |
+| 2026-W45 | 416 | 28.4% | 50.6% | 44.5% | 11.5% |
 
 ### lstm
 
@@ -196,7 +196,7 @@ Mismos tickers que el backtest (GGAL, YPFD), para comparar manzanas con manzanas
 | 2026-W42 | 157 | 63.7% | 75.9% | 81.5% | 49.4% |
 | 2026-W43 | 388 | 68.3% | 83.7% | 88.9% | 52.4% |
 | 2026-W44 | 170 | 2.4% | 100.0% | 98.2% | 49.1% |
-| 2026-W45 | 415 | 25.3% | 58.7% | 58.6% | 45.9% |
+| 2026-W45 | 416 | 25.2% | 58.7% | 58.7% | 45.9% |
 
 ### xgboost-modal
 
@@ -247,7 +247,7 @@ Solo se listan versiones con al menos 30 predicciones comprobadas. "Mejoro"/"emp
 | Version | Desde | N | Acc. | IC 95% | vs version anterior |
 | --- | --- | ---: | ---: | --- | --- |
 | contexto-20261015T040416Z | 2026-10-15 | 670 | 1.0% | 0.5% – 2.1% | primera |
-| contexto-20261102T020302Z | 2026-11-02 | 415 | 28.4% | 24.3% – 33.0% | mejoro |
+| contexto-20261102T020302Z | 2026-11-02 | 416 | 28.4% | 24.2% – 32.9% | mejoro |
 
 ### lstm
 
@@ -292,7 +292,7 @@ Ninguna version alcanza la muestra minima todavia.
 | xgb-20260716T233824Z | 2026-07-22 | 747 | 48.1% | 44.5% – 51.6% | primera |
 | xgb-20260829T024049Z | 2026-09-01 | 1679 | 54.4% | 52.0% – 56.8% | mejoro |
 | xgb-20261026T025834Z | 2026-10-26 | 254 | 10.6% | 7.4% – 15.0% | empeoro |
-| xgb-20261103T034857Z | 2026-11-03 | 331 | 24.8% | 20.4% – 29.7% | mejoro |
+| xgb-20261103T034857Z | 2026-11-03 | 332 | 24.7% | 20.4% – 29.6% | mejoro |
 
 ### xgboost-modal
 
