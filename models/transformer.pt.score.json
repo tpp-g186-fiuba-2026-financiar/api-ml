@@ -1,6 +1,6 @@
 {
   "metrica": "walk_forward",
-  "val_acierto_balanceado": 0.516,
-  "val_ic": 0.0468,
+  "val_acierto_balanceado": 0.5322,
+  "val_ic": 0.0472,
   "observations": 5994
 }
